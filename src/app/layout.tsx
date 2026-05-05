@@ -4,10 +4,22 @@ import type { ReactNode } from "react";
 
 export const metadata = {
   title: "tokenburn",
-  description: "See where your Claude Code tokens are going.",
+  description: "See where your Claude Code tokens are going — and what to kill.",
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg" }],
+  },
+  openGraph: {
+    title: "tokenburn",
+    description: "See where your Claude Code tokens are going — and what to kill.",
+    url: "https://tokenburn.dreytools.com",
+    siteName: "tokenburn",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "tokenburn",
+    description: "See where your Claude Code tokens are going — and what to kill.",
   },
 };
 

@@ -4,6 +4,23 @@ All notable changes to tokenburn.
 
 Format: `[YYYY-MM-DD] vX.Y.Z` — Added / Changed / Fixed / Removed. Most recent first.
 
+## [2026-05-05] v0.3.1 — Mobile polish + brand icon
+
+### Added
+- Favicon + Apple touch icon: 3-bar ember gradient mark (`public/icon.svg`).
+  Why: browser tab and iOS home screen showed a blank white square — kills the demo.
+- Open Graph image: auto-generated via Next.js ImageResponse at `/opengraph-image`.
+  Why: sharing the URL in iMessage/Discord showed a blank grey card with no preview.
+- Twitter card metadata (`summary_large_image`) across all pages.
+
+### Fixed
+- All tables wrapped in `overflow-x-auto` so columns scroll instead of clipping on phones.
+  Why: 4–7 column tables were unreadable at 375px, breaking the "show friends" use case.
+- Secondary table columns (timestamps, visual bars, cache detail) hidden on mobile (`hidden sm:table-cell`).
+  Why: surfaces the critical data (label + cost) on small screens without horizontal scroll.
+- Sources filter nav made scrollable on mobile.
+  Why: kind filters wrapped and broke the page layout on small screens.
+
 ## [2026-05-05] v0.3.0 — Insights page
 
 ### Added
