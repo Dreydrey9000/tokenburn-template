@@ -196,6 +196,23 @@ export async function topSources(kind: string | null, limit = 30): Promise<Sourc
   return result.rows as unknown as SourceRow[];
 }
 
+export interface InjectionKind {
+  kind: string;
+  count: number;
+  est_tokens: number;
+}
+
+export async function injectionKindBreakdown(): Promise<InjectionKind[]> {
+  const client = getClient();
+  const result = await client.execute(
+    `SELECT kind, COUNT(*) AS count, COALESCE(SUM(est_tokens), 0) AS est_tokens
+     FROM injections
+     GROUP BY kind
+     ORDER BY est_tokens DESC`,
+  );
+  return result.rows as unknown as InjectionKind[];
+}
+
 export async function ingestStatus(): Promise<{ files: number; last_ingest: string | null }> {
   const client = getClient();
   const result = await client.execute(

@@ -4,6 +4,25 @@ All notable changes to tokenburn.
 
 Format: `[YYYY-MM-DD] vX.Y.Z` — Added / Changed / Fixed / Removed. Most recent first.
 
+## [2026-05-05] v0.3.0 — Insights page
+
+### Added
+- `/insights` page: token cost breakdown by type (cache reads/creates, output, input) with % of spend.
+  Why: raw token counts hide the fact that cache_creates cost 5× more per token than cache_reads.
+- Model concentration table with $/turn and visual bars.
+  Why: Opus vs Sonnet cost difference is 5–25× — need to see where spend concentrates.
+- Algorithmic "fix opportunities" — rules fire on actual data:
+  - Opus > 60% → switch non-critical sessions to Sonnet
+  - (home) > 40% → run Claude from project directories, not home dir
+  - Cache creates > 20% of cost → trim global CLAUDE.md and disable unused MCPs
+  - Cache reads → noted as expected/good, with guidance to keep sessions long
+  - Unknown injections > 40% → investigate via /sources
+- Injection source analysis: groups injections by kind (skill_inject, hook, unknown, mcp_tool_list)
+  with token counts and relative %s.
+  Why: shows what's being automatically injected on top of what you type.
+- `injectionKindBreakdown()` query added to queries.ts.
+- "insights" added to nav. Version label bumped to v0.3.
+
 ## [2026-05-05] v0.2.0 — Cloud hosting (Turso + Vercel)
 
 ### Changed

@@ -16,12 +16,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Link href="/" className="flex items-center gap-2">
               <span className="ember-bar w-2 h-6 rounded-sm" />
               <span className="font-mono text-lg tracking-tight">tokenburn</span>
-              <span className="text-xs text-bone/40 font-mono">v0.1</span>
+              <span className="text-xs text-bone/40 font-mono">v0.3</span>
             </Link>
             <nav className="flex gap-6 text-sm font-mono text-bone/70">
               <Link href="/" className="hover:text-ember">overview</Link>
               <Link href="/sessions" className="hover:text-ember">sessions</Link>
               <Link href="/sources" className="hover:text-ember">sources</Link>
+              <Link href="/insights" className="hover:text-ember">insights</Link>
             </nav>
           </div>
         </header>
