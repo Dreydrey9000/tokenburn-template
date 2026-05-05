@@ -5,6 +5,10 @@ import type { ReactNode } from "react";
 export const metadata = {
   title: "tokenburn",
   description: "See where your Claude Code tokens are going.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icon.svg" }],
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

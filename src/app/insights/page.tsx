@@ -158,34 +158,36 @@ export default async function InsightsPage() {
       <section>
         <h2 className="font-mono text-sm uppercase tracking-widest text-bone/60 mb-3">where the money went · by token type</h2>
         <div className="border hairline rounded-lg bg-coal overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-bone/40 text-xs uppercase tracking-wider">
-                <th className="text-left px-4 py-2 font-mono">type</th>
-                <th className="text-right px-4 py-2 font-mono">tokens</th>
-                <th className="text-right px-4 py-2 font-mono">% of tokens</th>
-                <th className="px-4 py-2 w-40" />
-                <th className="text-right px-4 py-2 font-mono">est. cost</th>
-                <th className="text-right px-4 py-2 font-mono">% of cost</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tokenRows.map(r => {
-                const tokenPct = (r.tokens / Math.max(totalTokens, 1)) * 100;
-                const costPct  = (r.cost   / Math.max(totalTypeCost, 0.01)) * 100;
-                return (
-                  <tr key={r.label} className="hover:bg-ash">
-                    <td className="px-4 py-3 font-mono text-bone/90">{r.label}</td>
-                    <td className="px-4 py-3 num text-right text-bone/70">{fmtTokens(r.tokens)}</td>
-                    <td className="px-4 py-3 num text-right text-bone/50">{tokenPct.toFixed(1)}%</td>
-                    <td className="px-4 py-3"><Bar pct={costPct} color={r.color} /></td>
-                    <td className="px-4 py-3 num text-right text-ember">{fmtUsd(r.cost)}</td>
-                    <td className="px-4 py-3 num text-right text-bone/50">{costPct.toFixed(1)}%</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-bone/40 text-xs uppercase tracking-wider">
+                  <th className="text-left px-4 py-2 font-mono">type</th>
+                  <th className="text-right px-4 py-2 font-mono hidden sm:table-cell">tokens</th>
+                  <th className="text-right px-4 py-2 font-mono hidden sm:table-cell">% of tokens</th>
+                  <th className="px-4 py-2 w-40 hidden sm:table-cell" />
+                  <th className="text-right px-4 py-2 font-mono">est. cost</th>
+                  <th className="text-right px-4 py-2 font-mono">% of cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tokenRows.map(r => {
+                  const tokenPct = (r.tokens / Math.max(totalTokens, 1)) * 100;
+                  const costPct  = (r.cost   / Math.max(totalTypeCost, 0.01)) * 100;
+                  return (
+                    <tr key={r.label} className="hover:bg-ash">
+                      <td className="px-4 py-3 font-mono text-bone/90">{r.label}</td>
+                      <td className="px-4 py-3 num text-right text-bone/70 hidden sm:table-cell">{fmtTokens(r.tokens)}</td>
+                      <td className="px-4 py-3 num text-right text-bone/50 hidden sm:table-cell">{tokenPct.toFixed(1)}%</td>
+                      <td className="px-4 py-3 hidden sm:table-cell"><Bar pct={costPct} color={r.color} /></td>
+                      <td className="px-4 py-3 num text-right text-ember">{fmtUsd(r.cost)}</td>
+                      <td className="px-4 py-3 num text-right text-bone/50">{costPct.toFixed(1)}%</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
           <div className="px-4 py-2 border-t hairline text-xs font-mono text-bone/30">
             costs estimated using Opus 4.7 rates ($15/$75/$18.75/$1.50 per MTok) · actual spend may differ for Sonnet/Haiku turns
           </div>
@@ -196,35 +198,37 @@ export default async function InsightsPage() {
       <section>
         <h2 className="font-mono text-sm uppercase tracking-widest text-bone/60 mb-3">model spend · concentration</h2>
         <div className="border hairline rounded-lg bg-coal overflow-hidden">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-bone/40 text-xs uppercase tracking-wider">
-                <th className="text-left px-4 py-2 font-mono">model</th>
-                <th className="text-right px-4 py-2 font-mono">spend</th>
-                <th className="text-right px-4 py-2 font-mono">% of total</th>
-                <th className="px-4 py-2 w-48" />
-                <th className="text-right px-4 py-2 font-mono">turns</th>
-                <th className="text-right px-4 py-2 font-mono">$/turn</th>
-              </tr>
-            </thead>
-            <tbody>
-              {models.filter(m => m.cost_usd > 0).map(m => {
-                const pct = (m.cost_usd / Math.max(totals.cost_usd, 0.01)) * 100;
-                const perTurn = m.turns > 0 ? m.cost_usd / m.turns : 0;
-                const isOpus = m.model.includes("opus");
-                return (
-                  <tr key={m.model} className="hover:bg-ash">
-                    <td className="px-4 py-3 font-mono text-bone/90">{m.model}</td>
-                    <td className="px-4 py-3 num text-right text-ember">{fmtUsd(m.cost_usd)}</td>
-                    <td className="px-4 py-3 num text-right text-bone/50">{pct.toFixed(1)}%</td>
-                    <td className="px-4 py-3"><Bar pct={pct} color={isOpus ? "bg-ember" : "bg-moss"} /></td>
-                    <td className="px-4 py-3 num text-right text-bone/60">{m.turns.toLocaleString()}</td>
-                    <td className="px-4 py-3 num text-right text-bone/50">${perTurn.toFixed(3)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-bone/40 text-xs uppercase tracking-wider">
+                  <th className="text-left px-4 py-2 font-mono">model</th>
+                  <th className="text-right px-4 py-2 font-mono">spend</th>
+                  <th className="text-right px-4 py-2 font-mono">% of total</th>
+                  <th className="px-4 py-2 w-48 hidden sm:table-cell" />
+                  <th className="text-right px-4 py-2 font-mono hidden sm:table-cell">turns</th>
+                  <th className="text-right px-4 py-2 font-mono hidden sm:table-cell">$/turn</th>
+                </tr>
+              </thead>
+              <tbody>
+                {models.filter(m => m.cost_usd > 0).map(m => {
+                  const pct = (m.cost_usd / Math.max(totals.cost_usd, 0.01)) * 100;
+                  const perTurn = m.turns > 0 ? m.cost_usd / m.turns : 0;
+                  const isOpus = m.model.includes("opus");
+                  return (
+                    <tr key={m.model} className="hover:bg-ash">
+                      <td className="px-4 py-3 font-mono text-bone/90">{m.model}</td>
+                      <td className="px-4 py-3 num text-right text-ember">{fmtUsd(m.cost_usd)}</td>
+                      <td className="px-4 py-3 num text-right text-bone/50">{pct.toFixed(1)}%</td>
+                      <td className="px-4 py-3 hidden sm:table-cell"><Bar pct={pct} color={isOpus ? "bg-ember" : "bg-moss"} /></td>
+                      <td className="px-4 py-3 num text-right text-bone/60 hidden sm:table-cell">{m.turns.toLocaleString()}</td>
+                      <td className="px-4 py-3 num text-right text-bone/50 hidden sm:table-cell">${perTurn.toFixed(3)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -259,46 +263,48 @@ export default async function InsightsPage() {
             these tokens are injected INTO your prompts by skills, hooks, and MCP servers — on top of what you type
           </p>
           <div className="border hairline rounded-lg bg-coal overflow-hidden">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-bone/40 text-xs uppercase tracking-wider">
-                  <th className="text-left px-4 py-2 font-mono">source</th>
-                  <th className="text-right px-4 py-2 font-mono">injections</th>
-                  <th className="text-right px-4 py-2 font-mono">est. tokens</th>
-                  <th className="text-right px-4 py-2 font-mono">% of injected</th>
-                  <th className="px-4 py-2 w-40" />
-                </tr>
-              </thead>
-              <tbody>
-                {injKinds.map(k => {
-                  const pct = injTotal > 0 ? (k.est_tokens / injTotal) * 100 : 0;
-                  const colors: Record<string, string> = {
-                    skill_inject: "bg-spark",
-                    hook: "bg-moss",
-                    mcp_tool_list: "bg-blue-400",
-                    tool_result: "bg-purple-400",
-                    system: "bg-bone/40",
-                    unknown: "bg-bone/20",
-                  };
-                  return (
-                    <tr key={k.kind} className="hover:bg-ash">
-                      <td className="px-4 py-3 font-mono text-bone/90">{k.kind}</td>
-                      <td className="px-4 py-3 num text-right text-bone/60">{k.count.toLocaleString()}</td>
-                      <td className="px-4 py-3 num text-right text-bone/70">{fmtTokens(k.est_tokens)}</td>
-                      <td className="px-4 py-3 num text-right text-bone/50">{pct.toFixed(1)}%</td>
-                      <td className="px-4 py-3"><Bar pct={pct} color={colors[k.kind] ?? "bg-bone/30"} /></td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-              <tfoot>
-                <tr>
-                  <td className="px-4 py-2 font-mono text-bone/40 text-xs" colSpan={5}>
-                    injected tokens become input tokens on each turn they appear · see /sources for name-level drill-down
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="text-bone/40 text-xs uppercase tracking-wider">
+                    <th className="text-left px-4 py-2 font-mono">source</th>
+                    <th className="text-right px-4 py-2 font-mono hidden sm:table-cell">injections</th>
+                    <th className="text-right px-4 py-2 font-mono">est. tokens</th>
+                    <th className="text-right px-4 py-2 font-mono">% of injected</th>
+                    <th className="px-4 py-2 w-40 hidden sm:table-cell" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {injKinds.map(k => {
+                    const pct = injTotal > 0 ? (k.est_tokens / injTotal) * 100 : 0;
+                    const colors: Record<string, string> = {
+                      skill_inject: "bg-spark",
+                      hook: "bg-moss",
+                      mcp_tool_list: "bg-blue-400",
+                      tool_result: "bg-purple-400",
+                      system: "bg-bone/40",
+                      unknown: "bg-bone/20",
+                    };
+                    return (
+                      <tr key={k.kind} className="hover:bg-ash">
+                        <td className="px-4 py-3 font-mono text-bone/90">{k.kind}</td>
+                        <td className="px-4 py-3 num text-right text-bone/60 hidden sm:table-cell">{k.count.toLocaleString()}</td>
+                        <td className="px-4 py-3 num text-right text-bone/70">{fmtTokens(k.est_tokens)}</td>
+                        <td className="px-4 py-3 num text-right text-bone/50">{pct.toFixed(1)}%</td>
+                        <td className="px-4 py-3 hidden sm:table-cell"><Bar pct={pct} color={colors[k.kind] ?? "bg-bone/30"} /></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td className="px-4 py-2 font-mono text-bone/40 text-xs" colSpan={5}>
+                      injected tokens become input tokens on each turn they appear · see /sources for name-level drill-down
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
           </div>
         </section>
       )}

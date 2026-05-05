@@ -42,6 +42,7 @@ export default async function HomePage() {
         <div>
           <h2 className="font-mono text-sm uppercase tracking-widest text-bone/60 mb-3">top projects · by burn</h2>
           <div className="border hairline rounded-lg bg-coal overflow-hidden">
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-bone/40 text-xs uppercase tracking-wider">
@@ -60,19 +61,21 @@ export default async function HomePage() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
 
         <div>
           <h2 className="font-mono text-sm uppercase tracking-widest text-bone/60 mb-3">by model</h2>
           <div className="border hairline rounded-lg bg-coal overflow-hidden">
+            <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-bone/40 text-xs uppercase tracking-wider">
                   <th className="text-left px-4 py-2 font-mono">model</th>
                   <th className="text-right px-4 py-2 font-mono">burn</th>
-                  <th className="text-right px-4 py-2 font-mono">turns</th>
-                  <th className="text-right px-4 py-2 font-mono">cache rd</th>
+                  <th className="text-right px-4 py-2 font-mono hidden sm:table-cell">turns</th>
+                  <th className="text-right px-4 py-2 font-mono hidden sm:table-cell">cache rd</th>
                 </tr>
               </thead>
               <tbody>
@@ -83,13 +86,14 @@ export default async function HomePage() {
                     <tr key={m.model} className="hover:bg-ash">
                       <td className="px-4 py-2 font-mono text-bone/90 truncate max-w-[280px]">{m.model}</td>
                       <td className="px-4 py-2 num text-right text-ember">{fmtUsd(m.cost_usd)}</td>
-                      <td className="px-4 py-2 num text-right text-bone/60">{m.turns.toLocaleString()}</td>
-                      <td className="px-4 py-2 num text-right text-moss">{(cacheR * 100).toFixed(0)}%</td>
+                      <td className="px-4 py-2 num text-right text-bone/60 hidden sm:table-cell">{m.turns.toLocaleString()}</td>
+                      <td className="px-4 py-2 num text-right text-moss hidden sm:table-cell">{(cacheR * 100).toFixed(0)}%</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
       </section>
