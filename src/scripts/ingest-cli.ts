@@ -1,5 +1,16 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ingestAll, defaultLogsRoot } from "../lib/ingest";
 import { ensureSchema } from "../lib/db";
+
+// tsx doesn't load Next.js env files — read .env.local manually when running as CLI
+const envFile = path.join(__dirname, "../../.env.local");
+if (fs.existsSync(envFile)) {
+  for (const line of fs.readFileSync(envFile, "utf8").split("\n")) {
+    const m = line.match(/^([^#=\s][^=]*)=(.*)$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
+  }
+}
 
 async function main(): Promise<void> {
   const force = process.argv.includes("--force");

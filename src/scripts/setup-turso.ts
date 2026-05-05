@@ -12,7 +12,7 @@ import os from "node:os";
 
 const TURSO_BIN = path.join(os.homedir(), ".turso", "turso");
 const DB_NAME = "tokenburn";
-const PROJECT_ROOT = path.resolve(import.meta.dirname, "../..");
+const PROJECT_ROOT = path.resolve(__dirname, "../..");
 const ENV_LOCAL = path.join(PROJECT_ROOT, ".env.local");
 const SCRIPTS_DIR = path.join(PROJECT_ROOT, "scripts");
 const PLIST_LABEL = "com.tokenburn.sync";
