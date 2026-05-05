@@ -1,16 +1,9 @@
-import Database from "better-sqlite3";
-import path from "node:path";
-import fs from "node:fs";
+import { createClient, type Client } from "@libsql/client";
 import os from "node:os";
 
-const DATA_DIR = path.resolve(process.cwd(), "data");
-fs.mkdirSync(DATA_DIR, { recursive: true });
+let _client: Client | null = null;
 
-const DB_PATH = path.join(DATA_DIR, "tokenburn.db");
-
-let _db: Database.Database | null = null;
-
-const SCHEMA_STATEMENTS: string[] = [
+export const SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS sessions (
      session_id TEXT PRIMARY KEY,
      cwd TEXT,
@@ -63,16 +56,19 @@ const SCHEMA_STATEMENTS: string[] = [
   `CREATE INDEX IF NOT EXISTS idx_sessions_project ON sessions(project_slug)`,
 ];
 
-export function getDb(): Database.Database {
-  if (_db) return _db;
-  const db = new Database(DB_PATH);
-  db.pragma("journal_mode = WAL");
-  db.pragma("synchronous = NORMAL");
-  for (const stmt of SCHEMA_STATEMENTS) {
-    db.prepare(stmt).run();
+export function getClient(): Client {
+  if (_client) return _client;
+  const url = process.env.TURSO_URL;
+  if (!url) throw new Error("TURSO_URL is required — copy .env.example to .env.local and run npm run setup:turso");
+  _client = createClient({ url, authToken: process.env.TURSO_AUTH_TOKEN });
+  return _client;
+}
+
+export async function ensureSchema(): Promise<void> {
+  const client = getClient();
+  for (const sql of SCHEMA_STATEMENTS) {
+    await client.execute(sql);
   }
-  _db = db;
-  return db;
 }
 
 export function projectSlugFromCwd(cwd: string | undefined): string {
@@ -82,8 +78,4 @@ export function projectSlugFromCwd(cwd: string | undefined): string {
   p = p.replace(/^~\/My Apps\//, "");
   p = p.replace(/^~\/Desktop\/My Apps\//, "");
   return p || "(home)";
-}
-
-export function dbPath(): string {
-  return DB_PATH;
 }

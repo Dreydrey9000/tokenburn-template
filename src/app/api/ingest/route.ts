@@ -1,15 +1,17 @@
 import { NextResponse } from "next/server";
-import { ingestAll, defaultLogsRoot } from "@/lib/ingest";
+import { ingestStatus } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
-export const runtime = "nodejs";
 
-export async function POST(req: Request) {
-  const body = (await req.json().catch(() => ({}))) as { force?: boolean };
-  const stats = await ingestAll({ root: defaultLogsRoot(), force: body.force });
-  return NextResponse.json(stats);
+// Status endpoint — ingest runs locally on your Mac via `npm run ingest` or the launchd sync agent.
+export async function GET() {
+  const status = await ingestStatus();
+  return NextResponse.json(status);
 }
 
-export async function GET() {
-  return NextResponse.json({ message: "POST to trigger ingest", root: defaultLogsRoot() });
+export async function POST() {
+  return NextResponse.json(
+    { error: "Ingest runs locally — npm run ingest (or the launchd agent syncs every 5 min)" },
+    { status: 400 },
+  );
 }

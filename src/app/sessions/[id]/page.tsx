@@ -1,49 +1,11 @@
-import { getDb } from "@/lib/db";
+import { getSessionDetail } from "@/lib/queries";
 import { fmtTokens, fmtUsd } from "@/components/Stat";
 
 export const dynamic = "force-dynamic";
 
-interface Turn {
-  message_id: string;
-  ts: string;
-  model: string;
-  input_tokens: number;
-  output_tokens: number;
-  cache_create_tokens: number;
-  cache_read_tokens: number;
-  cost_usd: number;
-  is_sidechain: number;
-}
-
-interface InjRow {
-  kind: string;
-  name: string;
-  count: number;
-  total_bytes: number;
-  est_tokens: number;
-}
-
-interface Header {
-  session_id: string;
-  project_slug: string;
-  started_at: string;
-  ended_at: string;
-  message_count: number;
-  total_cost_usd: number;
-}
-
-export default function SessionDetail({ params }: { params: { id: string } }) {
-  const db = getDb();
-  const head = db.prepare("SELECT * FROM sessions WHERE session_id = ?").get(params.id) as Header | undefined;
-  const turns = db
-    .prepare("SELECT * FROM turns WHERE session_id = ? ORDER BY ts ASC")
-    .all(params.id) as Turn[];
-  const injections = db
-    .prepare(
-      `SELECT kind, name, COUNT(*) AS count, SUM(bytes) AS total_bytes, SUM(est_tokens) AS est_tokens
-       FROM injections WHERE session_id = ? GROUP BY kind, name ORDER BY est_tokens DESC LIMIT 30`,
-    )
-    .all(params.id) as InjRow[];
+export default async function SessionDetail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const { head, turns, injections } = await getSessionDetail(id);
 
   if (!head) {
     return <div className="text-bone/60 font-mono">session not found</div>;

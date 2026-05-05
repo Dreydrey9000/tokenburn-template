@@ -2,17 +2,19 @@
   "name": "tokenburn",
   "version": "0.1.0",
   "private": true,
-  "description": "Local dashboard that shows where your Claude Code tokens are burning — per project, per skill, per hook, per subagent. Reads ~/.claude/projects/*.jsonl. No cloud, no login.",
+  "description": "Dashboard showing where your Claude Code tokens are burning — per project, per skill, per hook. Syncs ~/.claude/projects/*.jsonl to Turso, hosted on Vercel.",
   "scripts": {
     "dev": "next dev --port 7777",
     "build": "next build",
     "start": "next start --port 7777",
     "ingest": "tsx src/scripts/ingest-cli.ts",
+    "setup:turso": "tsx src/scripts/setup-turso.ts",
+    "deploy": "vercel --prod",
     "typecheck": "tsc --noEmit",
     "lint": "next lint"
   },
   "dependencies": {
-    "better-sqlite3": "12.6.2",
+    "@libsql/client": "0.17.3",
     "date-fns": "4.1.0",
     "next": "14.2.35",
     "react": "18.3.1",
@@ -20,7 +22,6 @@
     "recharts": "3.7.0"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "7.6.13",
     "@types/node": "20.17.10",
     "@types/react": "18.3.18",
     "@types/react-dom": "18.3.5",

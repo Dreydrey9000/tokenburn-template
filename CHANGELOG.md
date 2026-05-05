@@ -4,6 +4,27 @@ All notable changes to tokenburn.
 
 Format: `[YYYY-MM-DD] vX.Y.Z` — Added / Changed / Fixed / Removed. Most recent first.
 
+## [2026-05-05] v0.2.0 — Cloud hosting (Turso + Vercel)
+
+### Changed
+- Swapped `better-sqlite3` (local-only, native module) for `@libsql/client` (Turso cloud SQLite).
+  Why: same schema/SQL, but data lives in the cloud so the dashboard stays live when the Mac is off.
+- All query functions and page Server Components converted from sync to async.
+  Why: `@libsql/client` is async-only; Next.js App Router handles this natively.
+- Session stats now recomputed from `turns` table per batch (not incrementally).
+  Why: eliminates double-counting if ingest re-processes a file with new turns appended.
+
+### Added
+- `npm run setup:turso` — one-time setup script: creates DB, writes `.env.local`, installs launchd sync agent.
+- `scripts/sync.sh` + `~/Library/LaunchAgents/com.tokenburn.sync.plist` — syncs every 5 minutes via macOS launchd.
+- `npm run deploy` shortcut for `vercel --prod`.
+- `.env.example` with documented env vars.
+- `/api/ingest` converted to status endpoint (POST disabled — ingest runs locally only).
+
+### Removed
+- `better-sqlite3` and `@types/better-sqlite3` dependencies.
+- `data/tokenburn.db` — DB is now cloud-hosted on Turso.
+
 ## [2026-05-04] v0.1.0
 
 ### Added

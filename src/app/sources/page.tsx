@@ -12,9 +12,10 @@ const KINDS: Array<{ key: string | null; label: string }> = [
   { key: "system", label: "system" },
 ];
 
-export default function SourcesPage({ searchParams }: { searchParams: { kind?: string } }) {
-  const active = searchParams.kind ?? null;
-  const rows = topSources(active, 50);
+export default async function SourcesPage({ searchParams }: { searchParams: Promise<{ kind?: string }> }) {
+  const params = await searchParams;
+  const active = params.kind ?? null;
+  const rows = await topSources(active, 50);
 
   return (
     <div className="space-y-6">

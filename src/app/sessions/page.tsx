@@ -4,8 +4,8 @@ import { fmtUsd } from "@/components/Stat";
 
 export const dynamic = "force-dynamic";
 
-export default function SessionsPage() {
-  const rows = topSessions(50);
+export default async function SessionsPage() {
+  const rows = await topSessions(50);
   return (
     <div className="space-y-6">
       <h1 className="font-mono text-sm uppercase tracking-widest text-bone/60">top 50 sessions · by burn</h1>

@@ -4,12 +4,14 @@ import { BurnChart } from "@/components/BurnChart";
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const totals = totalsAllTime();
-  const burn = dailyBurn(30);
-  const projects = topProjects(10);
-  const models = modelBreakdown();
-  const ingest = ingestStatus();
+export default async function HomePage() {
+  const [totals, burn, projects, models, ingest] = await Promise.all([
+    totalsAllTime(),
+    dailyBurn(30),
+    topProjects(10),
+    modelBreakdown(),
+    ingestStatus(),
+  ]);
 
   if (totals.turns === 0) {
     return <EmptyState />;
@@ -99,11 +101,11 @@ function EmptyState() {
   return (
     <div className="border hairline rounded-lg bg-coal p-10 text-center">
       <h1 className="font-mono text-lg text-bone mb-2">no data yet</h1>
-      <p className="text-bone/60 text-sm mb-6">tokenburn hasn&apos;t indexed your Claude Code logs yet.</p>
+      <p className="text-bone/60 text-sm mb-6">tokenburn hasn&apos;t synced your Claude Code logs yet.</p>
       <pre className="inline-block text-left bg-ink border hairline rounded p-4 font-mono text-sm text-spark">
 {`npm run ingest`}
       </pre>
-      <p className="text-bone/40 text-xs mt-6 font-mono">reads ~/.claude/projects/**/*.jsonl · writes data/tokenburn.db</p>
+      <p className="text-bone/40 text-xs mt-6 font-mono">reads ~/.claude/projects/**/*.jsonl · syncs to Turso cloud DB</p>
     </div>
   );
 }
