@@ -2,7 +2,7 @@
 
 **See exactly where your Claude Code tokens are going — and what to kill.**
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDreydrey9000%2Ftokenburn&env=TURSO_URL,TURSO_AUTH_TOKEN&envDescription=Run%20npm%20run%20setup%3Aturso%20locally%20first%20to%20get%20these&project-name=tokenburn&repository-name=tokenburn)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FDreydrey9000%2Ftokenburn-template&env=TURSO_URL,TURSO_AUTH_TOKEN&envDescription=Run%20npm%20run%20setup%3Aturso%20locally%20first%20to%20get%20these&project-name=tokenburn&repository-name=tokenburn)
 
 A dashboard that reads `~/.claude/projects/**/*.jsonl` (the session logs Claude Code writes to disk), syncs them to a cloud database, and tells you:
 
@@ -31,7 +31,7 @@ Click **Deploy with Vercel** above — it forks the repo to your GitHub and crea
 
 Or manually:
 ```bash
-git clone https://github.com/YOUR_USERNAME/tokenburn.git
+git clone https://github.com/Dreydrey9000/tokenburn-template.git tokenburn
 cd tokenburn
 npm install
 ```
