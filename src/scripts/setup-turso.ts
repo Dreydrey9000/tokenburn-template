@@ -70,12 +70,15 @@ const syncSh = path.join(SCRIPTS_DIR, "sync.sh");
 fs.writeFileSync(
   syncSh,
   `#!/bin/bash
+# launchd runs with a minimal PATH that excludes /opt/homebrew/bin and /usr/local/bin,
+# so npx can't find node. Set PATH explicitly to cover Apple Silicon + Intel Macs.
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 set -a
 # shellcheck source=/dev/null
 source "${ENV_LOCAL}"
 set +a
 cd "${PROJECT_ROOT}"
-/usr/local/bin/npx tsx src/scripts/ingest-cli.ts >> /tmp/tokenburn-sync.log 2>&1
+npx tsx src/scripts/ingest-cli.ts >> /tmp/tokenburn-sync.log 2>&1
 `,
 );
 fs.chmodSync(syncSh, 0o755);
